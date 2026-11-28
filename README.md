@@ -1,16 +1,19 @@
-# slidespeak-mcp
+# SlideSpeak MCP server
 
-An MCP Server that allows you to create PowerPoint presentations. Powered by SlideSpeak, you can now create presentations using the SlideSpeak MCP. Automate reports, presentations an other slide decks. Start today!
+Generate PowerPoint presentations from a prompt or a document in an MCP client. The hosted service uses SlideSpeak API credits. You can also run the Python server in this repository on your own machine.
 
-## Usage with Claude Desktop
+## Connect Claude Desktop to the hosted MCP
 
-To use this with Claude Desktop, add the following to your claude_desktop_config.json:
+1. Open **Plugins** in the Claude sidebar, or **Customize → Connectors** on the older menu. Add a custom web connector. On a team account, an owner may need to add SlideSpeak in **Organization settings → Connectors** first.
+2. Name the connector **SlideSpeak** and enter `https://mcp.slidespeak.co/mcp`.
+3. Continue to authentication and sign in to SlideSpeak. If Claude asks how to identify the OAuth client, choose **Register automatically**. Check the requesting client and account, then select **Authorize**.
+4. In a chat with the connector enabled, ask Claude to list your SlideSpeak presentation templates.
 
-### Remote MCP
+For file limits, API credits and download steps, see [Connect SlideSpeak to an MCP client](https://slidespeak.co/help/articles/how-do-i-connect-slidespeak-to-an-mcp-client).
 
-This is the easiest way to run the MCP. This approach requires you to have Node.js installed on your system.
+### Use an API key with a local bridge
 
-([Download Node.js for free here](https://nodejs.org/en/download))
+If you have a SlideSpeak API key and your client launches MCP servers from a desktop config file, install [Node.js](https://nodejs.org/en/download) and add this entry to `claude_desktop_config.json`. Replace the placeholder with your own API key and keep this file private.
 
 ```json
 {
@@ -21,8 +24,9 @@ This is the easiest way to run the MCP. This approach requires you to have Node.
         "mcp-remote",
         "https://mcp.slidespeak.co/mcp",
         "--header",
-        "Authorization: Bearer YOUR-SLIDESPEAK-API-KEY-HERE"
+        "Authorization:${AUTH_HEADER}"
       ],
+      "env": { "AUTH_HEADER": "Bearer YOUR-SLIDESPEAK-API-KEY" },
       "timeout": 300000
     }
   }
@@ -58,7 +62,7 @@ This will allow you to run the MCP Server on your own computer. This approach re
 
 ## Getting an API key
 
-Visit this page in order to get an API key for Slidespeak: https://slidespeak.co/slidespeak-api/
+Open [Developer settings](https://app.slidespeak.co/settings/developer) if your SlideSpeak account has API key access. To try the public MCP with trial credits, use browser sign-in and ask the connected client to check your API balance.
 
 ## Development of SlideSpeak MCP
 
